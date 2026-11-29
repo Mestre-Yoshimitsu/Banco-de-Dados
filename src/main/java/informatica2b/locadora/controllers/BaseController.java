@@ -1,13 +1,29 @@
 package informatica2b.locadora.controllers;
 
+import informatica2b.locadora.main.ConfigBanco;
 import informatica2b.locadora.main.Launcher;
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import javafx.scene.control.Alert;
 
 public class BaseController {
     
     public void mudarJanela(String fxml) throws IOException {
         Launcher.setRoot(fxml);
+    }
+    public Connection getConnection() throws SQLException {
+        return ConfigBanco.getConnection();
+    }
+    public Statement getStatement() throws SQLException {
+        var statement = getConnection().createStatement();
+        return statement;
+    }
+    public ResultSet getResultSet(String query) throws SQLException {
+        ResultSet resultSet = getStatement().executeQuery(query);
+        return resultSet;
     }
 
     public Alert AlertErro(String titulo, String cabecalho, String conteudo) {

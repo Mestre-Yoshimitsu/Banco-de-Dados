@@ -7,8 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="informatica2b.locadora.controllers.PrincipalController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="informatica2b.locadora.controllers.PrincipalController">
    <children>
       <Label layoutX="230.0" layoutY="25.0" text="Locadora 2B">
          <font>
@@ -42,7 +41,7 @@
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
-                  <Button layoutX="143.0" layoutY="71.0" mnemonicParsing="false" text="Exibir Carros">
+                  <Button layoutX="143.0" layoutY="71.0" mnemonicParsing="false" onAction="#janelaExibirCarro" text="Exibir Carros">
                      <font>
                         <Font size="16.0" />
                      </font>
