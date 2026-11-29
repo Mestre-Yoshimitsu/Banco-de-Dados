@@ -13,7 +13,7 @@ public class Launcher extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("PrincipalView"));
+        scene = new Scene(loadFXML("ConexaoView"));
         stage.setScene(scene);
         stage.show();
     }
@@ -23,12 +23,7 @@ public class Launcher extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        /*
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/app/view/MainView.fxml"));
-Parent root = loader.load();
-
-        */
-        FXMLLoader fxmlLoader = new FXMLLoader(Launcher.class.getResource(fxml + ".fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Launcher.class.getResource("/informatica2b/locadora/fxml/" + fxml + ".fxml"));
         return fxmlLoader.load();
     }
     public static void main(String[] args) {
