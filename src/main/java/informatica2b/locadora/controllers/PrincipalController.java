@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 
-public class ConexaoController extends BaseController {
+public class PrincipalController extends BaseController {
 
     @FXML
     private TextField urlTextField;

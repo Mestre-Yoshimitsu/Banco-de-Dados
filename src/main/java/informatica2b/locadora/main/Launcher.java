@@ -23,6 +23,11 @@ public class Launcher extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
+        /*
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/app/view/MainView.fxml"));
+Parent root = loader.load();
+
+        */
         FXMLLoader fxmlLoader = new FXMLLoader(Launcher.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }
