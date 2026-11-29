@@ -1,4 +1,4 @@
-create table carro (
+create table if not exists carro (
   id_carro serial primary key,
   placa varchar(10),
   marca varchar(20),
@@ -9,7 +9,7 @@ create table carro (
   quilometragem int,
   disponivel boolean
 );
-create table cliente (
+create table if not exists cliente (
   id_cliente serial primary key,
   nome varchar(40),
   email varchar(30),
@@ -19,7 +19,7 @@ create table cliente (
   cartao_credito varchar(20),
   cpf varchar(15)
 );
-create table aluguel (
+create table if not exists aluguel (
   id_aluguel serial primary key,
   dia_inicial date,
   dia_final date,

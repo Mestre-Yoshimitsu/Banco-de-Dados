@@ -1,5 +1,8 @@
-package informatica2b.locadora;
+package informatica2b.locadora.controllers;
 
+import informatica2b.locadora.main.Launcher;
+import informatica2b.locadora.main.ConfigBanco;
+import informatica2b.locadora.main.Tabelas;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;

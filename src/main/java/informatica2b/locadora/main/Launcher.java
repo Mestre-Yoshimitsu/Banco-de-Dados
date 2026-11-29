@@ -1,4 +1,4 @@
-package informatica2b.locadora;
+package informatica2b.locadora.main;
 
 import java.io.IOException;
 import javafx.application.Application;
@@ -18,11 +18,16 @@ public class Launcher extends Application {
         stage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
+    public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
+        /*
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/app/view/MainView.fxml"));
+Parent root = loader.load();
+
+        */
         FXMLLoader fxmlLoader = new FXMLLoader(Launcher.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }

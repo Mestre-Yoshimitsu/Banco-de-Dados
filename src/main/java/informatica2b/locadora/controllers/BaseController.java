@@ -1,4 +1,4 @@
-package informatica2b.locadora;
+package informatica2b.locadora.controllers;
 
 import javafx.scene.control.Alert;
 

@@ -1,5 +1,6 @@
-package informatica2b.locadora;
+package informatica2b.locadora.main;
 
+import informatica2b.locadora.controllers.BaseController;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

@@ -25,7 +25,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>informatica2b.locadora.Main</exec.mainClass>
+        <exec.mainClass>informatica2b.locadora.main.Main</exec.mainClass>
     </properties>
     <name>locadora</name>
 </project>

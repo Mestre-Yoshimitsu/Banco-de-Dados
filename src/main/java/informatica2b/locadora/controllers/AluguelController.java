@@ -1,5 +1,6 @@
-package informatica2b.locadora;
+package informatica2b.locadora.controllers;
 
+import informatica2b.locadora.main.Aluguel;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;

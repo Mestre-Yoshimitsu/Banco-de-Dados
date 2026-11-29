@@ -1,4 +1,4 @@
-package informatica2b.locadora;
+package informatica2b.locadora.main;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
