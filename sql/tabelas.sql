@@ -7,7 +7,7 @@ create table if not exists carro (
   valor_diaria numeric(8,2),
   tipo varchar(20),
   quilometragem int,
-  disponivel boolean
+  disponivel boolean default true
 );
 create table if not exists cliente (
   id_cliente serial primary key,
@@ -26,7 +26,7 @@ create table if not exists aluguel (
   valor_total numeric(8,2),
   quilometragem_inicial int,
   quilometragem_final int,
-  status_aluguel boolean,
+  status_aluguel boolean default true,
   id_cliente int,
   id_carro int,
   Foreign key (id_cliente) references cliente(id_cliente),

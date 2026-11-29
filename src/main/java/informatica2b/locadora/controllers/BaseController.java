@@ -1,8 +1,14 @@
 package informatica2b.locadora.controllers;
 
+import informatica2b.locadora.main.Launcher;
+import java.io.IOException;
 import javafx.scene.control.Alert;
 
 public class BaseController {
+    
+    public void mudarJanela(String fxml) throws IOException {
+        Launcher.setRoot(fxml);
+    }
 
     public Alert AlertErro(String titulo, String cabecalho, String conteudo) {
         Alert alert = new Alert(Alert.AlertType.ERROR);

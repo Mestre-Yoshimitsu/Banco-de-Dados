@@ -2,6 +2,7 @@ package informatica2b.locadora.controllers;
 
 import informatica2b.locadora.main.Carro;
 import informatica2b.locadora.main.ConfigBanco;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -26,7 +27,7 @@ public class CarroController extends BaseController {
     private TextField valorTextField;
 
     @FXML
-    public void criarCarro() {
+    public void criarCarro() throws IOException {
         try {
             if (modeloTextField.getText().trim().isEmpty()) {
                 throw new IllegalArgumentException("Modelo não pode ser vazio");
@@ -43,7 +44,10 @@ public class CarroController extends BaseController {
                 throw new IllegalArgumentException("Placa não pode ser vazio");
             }
             Double.parseDouble(valorTextField.getText().trim());
-            Carro carro = new Carro(modeloTextField.getText(), marcaTextField.getText(), tipoTextField.getText(), Integer.parseInt(quilometragemTextField.getText()), Integer.parseInt(anoTextField.getText().trim()), placaTextField.getText(), Double.parseDouble(valorTextField.getText().trim()));
+            Carro carro = new Carro(modeloTextField.getText(), marcaTextField.getText(), 
+                    tipoTextField.getText(), Integer.parseInt(quilometragemTextField.getText()), 
+                    Integer.parseInt(anoTextField.getText().trim()), placaTextField.getText(), 
+                    Double.parseDouble(valorTextField.getText().trim()));
             cadastrarCarro(carro);
 
         } catch (IllegalArgumentException e) {
@@ -51,32 +55,40 @@ public class CarroController extends BaseController {
         }
     }
 
-    public void cadastrarCarro(Carro carro) {
+    public void cadastrarCarro(Carro carro) throws IOException {
 
         String sqlScript = """
             INSERT INTO carro
-            (modelo, marca, ano,placa, valor_diaria)
-            VALUES (?, ?, ?, ?,?)
+            (placa, marca, modelo, ano, valor_diaria, tipo, quilometragem)
+            VALUES (?, ?, ?, ?,?,?,?)
         """;
 
         try (
                 Connection Conexao = ConfigBanco.getConnection(); PreparedStatement comando = Conexao.prepareStatement(sqlScript)) {
 
-            comando.setString(1, carro.getModelo());
+            comando.setString(1, carro.getPlaca());
             comando.setString(2, carro.getMarca());
-            comando.setInt(3, carro.getAno());
-            comando.setString(4, carro.getPlaca());
+            comando.setString(3, carro.getModelo());
+            comando.setInt(4, carro.getAno());
             comando.setDouble(5, carro.getValorDiaria());
+            comando.setString(6, carro.getTipo());
+            comando.setInt(7, carro.getQuilometragem());
+            
 
             comando.executeUpdate();
 
             AlertInformacao("Sucesso", "O comando foi executado com sucesso", "Carro cadastrado com sucesso!").show();
+            mudarJanela("PrincipalView");
 
         } catch (SQLException e) {
 
             AlertErro("Erro!", "Falha ao executar o comando", e.getMessage()).showAndWait();
 
         }
+    }
+    @FXML
+    public void voltar() throws IOException{
+        mudarJanela("PrincipalView");
     }
 
 }

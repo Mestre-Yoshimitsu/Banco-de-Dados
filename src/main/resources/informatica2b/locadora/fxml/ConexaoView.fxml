@@ -9,44 +9,44 @@
 
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="informatica2b.locadora.controllers.ConexaoController">
    <children>
-      <Button layoutX="236.0" layoutY="313.0" mnemonicParsing="false" onAction="#conectar" text="Conectar">
+      <Button layoutX="236.0" layoutY="313.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#conectar" text="Conectar">
          <font>
             <Font size="23.0" />
          </font>
       </Button>
-      <Label layoutX="212.0" layoutY="14.0" text="Locadora 2B">
+      <Label layoutX="212.0" layoutY="14.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="Locadora 2B">
          <font>
             <Font size="30.0" />
          </font>
       </Label>
-      <VBox layoutX="78.0" layoutY="74.0" prefHeight="223.0" prefWidth="444.0">
+      <VBox layoutX="78.0" layoutY="74.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="223.0" prefWidth="444.0">
          <children>
-            <Label text="URL">
+            <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="URL">
                <font>
                   <Font size="22.0" />
                </font>
             </Label>
-            <TextField fx:id="urlTextField" promptText="jdbc:postgresql://localhost:5432/Locadora2B" text="jdbc:postgresql://localhost:5432/Locadora2B">
+            <TextField fx:id="urlTextField" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="jdbc:postgresql://localhost:5432/Locadora2B" text="jdbc:postgresql://localhost:5432/Locadora2B">
                <font>
                   <Font size="17.0" />
                </font>
             </TextField>
-            <Label text="Username">
+            <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="Username">
                <font>
                   <Font size="22.0" />
                </font>
             </Label>
-            <TextField fx:id="usernameTextField" promptText="postgres" text="postgres">
+            <TextField fx:id="usernameTextField" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="postgres" text="postgres">
                <font>
                   <Font size="17.0" />
                </font>
             </TextField>
-            <Label text="Password">
+            <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="Password">
                <font>
                   <Font size="22.0" />
                </font>
             </Label>
-            <TextField fx:id="passwordTextField" promptText="root" text="root">
+            <TextField fx:id="passwordTextField" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="root" text="root">
                <font>
                   <Font size="17.0" />
                </font>

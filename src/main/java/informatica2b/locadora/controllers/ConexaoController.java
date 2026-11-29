@@ -1,6 +1,5 @@
 package informatica2b.locadora.controllers;
 
-import informatica2b.locadora.main.Launcher;
 import informatica2b.locadora.main.ConfigBanco;
 import informatica2b.locadora.main.Tabelas;
 import java.io.IOException;
@@ -26,7 +25,7 @@ public class ConexaoController extends BaseController {
         try {
             Connection conexao = ConfigBanco.getConnection();
             Tabelas.getTabela().executarScript();
-            Launcher.setRoot("CarroView");
+            mudarJanela("PrincipalView");
         } catch (SQLException e) {
             AlertErro("Erro!", "Erro ao conectar ao banco de dados", e.getMessage()).showAndWait();
         }

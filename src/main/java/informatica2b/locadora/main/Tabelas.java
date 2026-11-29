@@ -21,7 +21,7 @@ public class Tabelas extends BaseController {
     public void executarScript() throws IOException, SQLException {
 
         try {
-            Path scriptPath = Paths.get("sql", "script.sql");
+            Path scriptPath = Paths.get("sql", "tabelas.sql");
             String sqlContent = Files.readString(scriptPath, StandardCharsets.UTF_8);
             Connection conexao = ConfigBanco.getConnection();
             Statement scriptStatement = conexao.createStatement();
