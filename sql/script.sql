@@ -7,7 +7,7 @@ create table carro (
   valor_diaria numeric(8,2),
   tipo varchar(20),
   quilometragem int,
-  status boolean
+  disponivel boolean
 );
 create table cliente (
   id_cliente serial primary key,

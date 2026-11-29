@@ -1,22 +1,35 @@
 package informatica2b.locadora;
 
-public class Tabelas {
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Tabelas extends BaseController {
 
     private static Tabelas tabela = new Tabelas();
 
     public static Tabelas getTabela() {
         return tabela;
     }
-    String sql = """
-                 create table if not exists carro(
-                 id serial primary key,
-                 modelo varchar(200),
-                 marca varchar(200),
-                 ano integer,
-                 placa varchar(8),
-                 valor_diaria numeric(10,2),
-                 disponivel boolean default true
-                 );
-                 
-                 """;
+
+    public void executarScript() throws IOException, SQLException {
+
+        try {
+            Path scriptPath = Paths.get("sql", "script.sql");
+            String sqlContent = Files.readString(scriptPath, StandardCharsets.UTF_8);
+            Connection conexao = ConfigBanco.getConnection();
+            Statement scriptStatement = conexao.createStatement();
+            scriptStatement.executeUpdate(sqlContent);
+            AlertInformacao("Sucesso", "O comando foi executado com sucesso", "Script executado com sucesso!").show();
+
+        } catch (IOException | SQLException e) {
+            AlertErro("Erro!", "Falha ao executar o comando", e.getMessage()).showAndWait();
+        }
+    }
+
 }
