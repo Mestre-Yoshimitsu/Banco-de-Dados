@@ -1,4 +1,4 @@
-package debian.trabalho;
+package informatica2b.locadora;
 
 import java.io.IOException;
 import java.sql.Connection;

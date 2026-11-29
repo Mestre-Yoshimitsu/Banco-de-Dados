@@ -1,4 +1,4 @@
-package debian.trabalho;
+package informatica2b.locadora;
 
 public class Tabelas {
 
