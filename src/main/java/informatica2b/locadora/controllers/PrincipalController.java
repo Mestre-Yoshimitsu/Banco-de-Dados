@@ -14,4 +14,20 @@ public class PrincipalController extends BaseController {
     public void janelaExibirCarro() throws IOException {
         mudarJanela("ExibirCarroView");
     }
+    @FXML
+    public void janelaCliente() throws IOException {
+        mudarJanela("ClienteView");
+    }
+    @FXML
+    public void janelaAluguel() throws IOException {
+        mudarJanela("AluguelView");
+    }
+    @FXML
+    public void janelaExibirCliente() throws IOException {
+        mudarJanela("ExibirClienteView");
+    }
+    @FXML
+    public void janelaExibirAluguel() throws IOException {
+        mudarJanela("ExibirAluguelView");
+    }
 }

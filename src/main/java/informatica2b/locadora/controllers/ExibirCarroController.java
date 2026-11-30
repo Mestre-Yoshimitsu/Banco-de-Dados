@@ -28,9 +28,10 @@ public class ExibirCarroController extends BaseController {
         StringBuilder sb = new StringBuilder();
 
         while (resultSet.next()) {
- 
             sb.append(resultSet.getString("id_carro") + " | ");
-            sb.append(resultSet.getString("modelo") + "\n");
+            sb.append(resultSet.getString("modelo") + " | ");
+            sb.append(resultSet.getString("marca") + "\n");
+            sb.append(resultSet.getString("valor_diaria") + "\n");
         }
 
         exibirCarroLabel.setText(sb.toString());
