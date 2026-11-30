@@ -9,7 +9,7 @@
 
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="informatica2b.locadora.controllers.AluguelController">
    <children>
-      <Label layoutX="190.0" layoutY="14.0" text="Cadastrar Aluguel">
+      <Label layoutX="192.0" layoutY="14.0" text="Registrar Aluguel">
          <font>
             <Font size="26.0" />
          </font>
@@ -29,7 +29,7 @@
             <Label text="ID Cliente:" />
             <TextField fx:id="idClienteTextField" />
          </children></VBox>
-      <Button layoutX="252.0" layoutY="340.0" mnemonicParsing="false" onAction="#cadastrarAluguel" text="Cadastrar">
+      <Button layoutX="252.0" layoutY="340.0" mnemonicParsing="false" onAction="#cadastrarAluguel" text="Registrar">
          <font>
             <Font size="16.0" />
          </font>

@@ -25,12 +25,12 @@
                               <Font size="16.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" text="Cadastrar Aluguel">
+                        <Button mnemonicParsing="false" onAction="#janelaAluguel" text="Cadastrar Aluguel">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" text="Cadastrar Cliente">
+                        <Button mnemonicParsing="false" onAction="#janelaCliente" text="Cadastrar Cliente">
                            <font>
                               <Font size="16.0" />
                            </font>
