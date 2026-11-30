@@ -6,8 +6,6 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
@@ -27,21 +25,12 @@ public class ExibirCarroController extends BaseController {
         Connection conexao = ConfigBanco.getConnection();
         Statement statement = conexao.createStatement();
         ResultSet resultSet = statement.executeQuery(exibirCarroSql);
-        List<String> linhas = new ArrayList<>();
-        while (resultSet.next()) {
-            linhas.add(resultSet.getString("id_carro"));
-            linhas.add(resultSet.getString("modelo"));
-        }
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < linhas.size(); i++) {
-            if(i%2 == 1) {
-                sb.append(linhas.get(i));
-                continue;
-            }
-            else if (!sb.isEmpty()) {
-                sb.append("\n");
-            }
-            sb.append(linhas.get(i) + " ");
+
+        while (resultSet.next()) {
+ 
+            sb.append(resultSet.getString("id_carro") + " | ");
+            sb.append(resultSet.getString("modelo") + "\n");
         }
 
         exibirCarroLabel.setText(sb.toString());
