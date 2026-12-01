@@ -85,8 +85,4 @@ public class AluguelController extends BaseController {
 
     }
 
-    @FXML
-    private void voltar() throws IOException {
-        mudarJanela("PrincipalView");
-    }
 }

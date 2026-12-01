@@ -76,9 +76,5 @@ public class CarroController extends BaseController {
         }
     }
 
-    @FXML
-    public void voltar() throws IOException {
-        mudarJanela("PrincipalView");
-    }
 
 }

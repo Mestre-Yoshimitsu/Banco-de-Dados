@@ -1,7 +1,6 @@
 package informatica2b.locadora.controllers;
 
 import informatica2b.locadora.main.ConfigBanco;
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -39,8 +38,4 @@ public class ExibirCarroController extends BaseController {
 
     }
 
-    @FXML
-    public void janelaPrincipal() throws IOException {
-        mudarJanela("PrincipalView");
-    }
 }

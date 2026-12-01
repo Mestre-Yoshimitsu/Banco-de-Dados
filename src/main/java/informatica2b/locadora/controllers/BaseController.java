@@ -7,10 +7,15 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 
 public class BaseController {
-    
+    @FXML
+    public void voltar() throws IOException {
+        Launcher.setRoot("PrincipalView");
+    }
+    @FXML
     public void mudarJanela(String fxml) throws IOException {
         Launcher.setRoot(fxml);
     }
