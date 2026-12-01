@@ -31,6 +31,7 @@ public class ExibirCarroController extends BaseController {
             sb.append(resultSet.getString("id_carro") + " | ");
             sb.append(resultSet.getString("modelo") + " | ");
             sb.append(resultSet.getString("marca") + " | ");
+            sb.append(resultSet.getString("quilometragem") + "km | ");
             sb.append(resultSet.getString("valor_diaria") + "\n");
         }
 

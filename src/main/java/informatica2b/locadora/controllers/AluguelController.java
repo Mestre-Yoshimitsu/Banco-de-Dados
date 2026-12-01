@@ -51,20 +51,29 @@ public class AluguelController extends BaseController {
             String sqlContent = Files.readString(scriptPath, StandardCharsets.UTF_8);
             PreparedStatement scriptAluguel = Conexao.prepareStatement(sqlContent);
             String script = "SELECT * from carro where id_carro = ?";
+            String stringScriptUpdateCarro = "update carro set disponivel = false, quilometragem = quilometragem + ? where id_carro = ?";
+            String stringScriptUpdateCliente = "update cliente set saldo = saldo - ? where id_cliente = ?";
             PreparedStatement scriptValor = Conexao.prepareStatement(script);
+            PreparedStatement scriptUpdateCarro = Conexao.prepareStatement(stringScriptUpdateCarro);
+            PreparedStatement scriptUpdateCliente = Conexao.prepareStatement(stringScriptUpdateCliente);
             scriptValor.setInt(1, aluguel.getIdCarro());
+            scriptUpdateCarro.setInt(1, aluguel.getQuilometros());
+            scriptUpdateCarro.setInt(2, aluguel.getIdCarro());
             ResultSet resultSet = scriptValor.executeQuery();
             double valorTotal = 0;
             while (resultSet.next()) {
                 valorTotal = Double.parseDouble(resultSet.getString("valor_diaria")) * aluguel.getQuantidadeDias();
             }
+            scriptUpdateCliente.setDouble(1, valorTotal);
+            scriptUpdateCliente.setInt(2, aluguel.getIdCliente());
             scriptAluguel.setInt(1, aluguel.getQuantidadeDias());
             scriptAluguel.setDouble(2, valorTotal);
             scriptAluguel.setInt(3, aluguel.getQuilometros());
             scriptAluguel.setInt(4, aluguel.getIdCliente());
             scriptAluguel.setInt(5, aluguel.getIdCarro());
             scriptAluguel.executeUpdate();
-
+            scriptUpdateCarro.executeUpdate();
+            scriptUpdateCliente.executeUpdate();
             AlertInformacao("Sucesso", "O comando foi executado com sucesso", "Aluguel cadastrado com sucesso!").show();
             mudarJanela("PrincipalView");
 

@@ -30,4 +30,8 @@ public class PrincipalController extends BaseController {
     public void janelaExibirAluguel() throws IOException {
         mudarJanela("ExibirAluguelView");
     }
+    @FXML
+    public void janelaEncerrarAluguel() throws IOException {
+        mudarJanela("EncerrarAluguelView");
+    }
 }
