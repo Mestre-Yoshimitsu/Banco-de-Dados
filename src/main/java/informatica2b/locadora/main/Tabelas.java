@@ -12,12 +12,6 @@ import java.sql.Statement;
 
 public class Tabelas extends BaseController {
 
-    private static Tabelas tabela = new Tabelas();
-
-    public static Tabelas getTabela() {
-        return tabela;
-    }
-
     public void executarScript() throws IOException, SQLException {
 
         try {

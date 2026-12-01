@@ -29,7 +29,12 @@
             <Label text="ID Cliente:" />
             <TextField fx:id="idClienteTextField" />
          </children></VBox>
-      <Button layoutX="252.0" layoutY="340.0" mnemonicParsing="false" onAction="#cadastrarAluguel" text="Registrar">
+      <Button layoutX="359.0" layoutY="346.0" mnemonicParsing="false" onAction="#criarAluguel" text="Registrar">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Button>
+      <Button layoutX="159.0" layoutY="346.0" mnemonicParsing="false" onAction="#voltar" text="Voltar">
          <font>
             <Font size="16.0" />
          </font>

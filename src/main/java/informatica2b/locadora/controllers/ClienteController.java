@@ -43,16 +43,16 @@ public class ClienteController extends BaseController {
                 throw new IllegalArgumentException("Telefone não pode ser vazio");
             }
             if (enderecoTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Telefone não pode ser vazio");
+                throw new IllegalArgumentException("Endereco não pode ser vazio");
             }
             if (cnhTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Telefone não pode ser vazio");
+                throw new IllegalArgumentException("CNH não pode ser vazio");
             }
             if (cartaoTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Telefone não pode ser vazio");
+                throw new IllegalArgumentException("Cartão de crédito não pode ser vazio");
             }
             if (cpfTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Telefone não pode ser vazio");
+                throw new IllegalArgumentException("CPF não pode ser vazio");
             }
 
             Cliente cliente = new Cliente(nomeTextField.getText().trim(), emailTextField.getText().trim(),

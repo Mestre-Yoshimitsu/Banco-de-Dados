@@ -24,7 +24,8 @@ public class ConexaoController extends BaseController {
         ConfigBanco.setPassword(passwordTextField.getText());
         try {
             Connection conexao = ConfigBanco.getConnection();
-            Tabelas.getTabela().executarScript();
+            Tabelas tabela = new Tabelas();
+            tabela.executarScript();
             mudarJanela("PrincipalView");
         } catch (SQLException e) {
             AlertErro("Erro!", "Erro ao conectar ao banco de dados", e.getMessage()).showAndWait();
