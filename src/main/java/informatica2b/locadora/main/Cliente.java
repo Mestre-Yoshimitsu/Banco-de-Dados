@@ -1,30 +1,21 @@
 package informatica2b.locadora.main;
 
 public class Cliente {
+
     private String nome;
-    private String email;
     private String telefone;
     private String endereco;
-    private String cnh;
-    private String cartao;
-    private String cpf;
+    private Double saldo;
 
-    public Cliente(String nome, String email, String telefone, String endereco, String cnh, String cartao, String cpf) {
+    public Cliente(String nome, String telefone, String endereco, Double saldo) {
         this.nome = nome;
-        this.email = email;
         this.telefone = telefone;
         this.endereco = endereco;
-        this.cnh = cnh;
-        this.cartao = cartao;
-        this.cpf = cpf;
+        this.saldo = saldo;
     }
 
     public String getNome() {
         return nome;
-    }
-
-    public String getEmail() {
-        return email;
     }
 
     public String getTelefone() {
@@ -35,16 +26,8 @@ public class Cliente {
         return endereco;
     }
 
-    public String getCnh() {
-        return cnh;
+    public Double getSaldo() {
+        return saldo;
     }
 
-    public String getCartao() {
-        return cartao;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-    
 }

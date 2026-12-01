@@ -16,14 +16,10 @@
       </Label>
       <VBox layoutX="34.0" layoutY="66.0" prefHeight="274.0" prefWidth="532.0">
          <children>
-            <Label text="Dia Inicial:" />
-            <TextField fx:id="diaInicialTextField" />
-            <Label text="Dia Final:" />
-            <TextField fx:id="diaFinalTextField" />
-            <Label text="Quilometragem Inicial:" />
-            <TextField fx:id="quilometragemITextField" />
-            <Label text="Quilometragem Final:" />
-            <TextField fx:id="quilometragemFTextField" />
+            <Label text="Quantidade de dias:" />
+            <TextField fx:id="diasTextField" />
+            <Label text="Quilômetros a serem percorridos:" />
+            <TextField fx:id="quilometrosTextField" />
             <Label text="ID Carro:" />
             <TextField fx:id="idCarroTextField" />
             <Label text="ID Cliente:" />

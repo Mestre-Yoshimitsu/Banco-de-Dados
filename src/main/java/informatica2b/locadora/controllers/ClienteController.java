@@ -18,17 +18,11 @@ public class ClienteController extends BaseController {
     @FXML
     private TextField nomeTextField;
     @FXML
-    private TextField emailTextField;
-    @FXML
     private TextField telefoneTextField;
     @FXML
     private TextField enderecoTextField;
     @FXML
-    private TextField cnhTextField;
-    @FXML
-    private TextField cartaoTextField;
-    @FXML
-    private TextField cpfTextField;
+    private TextField saldoTextField;
 
     @FXML
     public void criarCliente() throws IOException {
@@ -36,29 +30,15 @@ public class ClienteController extends BaseController {
             if (nomeTextField.getText().trim().isEmpty()) {
                 throw new IllegalArgumentException("Nome não pode ser vazio");
             }
-            if (emailTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Email não pode ser vazio");
-            }
             if (telefoneTextField.getText().trim().isEmpty()) {
                 throw new IllegalArgumentException("Telefone não pode ser vazio");
             }
             if (enderecoTextField.getText().trim().isEmpty()) {
                 throw new IllegalArgumentException("Endereco não pode ser vazio");
             }
-            if (cnhTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("CNH não pode ser vazio");
-            }
-            if (cartaoTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Cartão de crédito não pode ser vazio");
-            }
-            if (cpfTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("CPF não pode ser vazio");
-            }
-
-            Cliente cliente = new Cliente(nomeTextField.getText().trim(), emailTextField.getText().trim(),
-                    telefoneTextField.getText().trim(), enderecoTextField.getText().trim(),
-                    cnhTextField.getText().trim(), cartaoTextField.getText().trim(),
-                    cpfTextField.getText().trim());
+            Double.parseDouble(saldoTextField.getText().trim());
+            Cliente cliente = new Cliente(nomeTextField.getText().trim(), telefoneTextField.getText().trim(),
+                    enderecoTextField.getText().trim(), Double.valueOf(saldoTextField.getText().trim()));
             cadastrarCliente(cliente);
 
         } catch (IllegalArgumentException e) {
@@ -75,12 +55,9 @@ public class ClienteController extends BaseController {
             String sqlContent = Files.readString(scriptPath, StandardCharsets.UTF_8);
             PreparedStatement comando = Conexao.prepareStatement(sqlContent);
             comando.setString(1, cliente.getNome());
-            comando.setString(2, cliente.getEmail());
-            comando.setString(3, cliente.getTelefone());
-            comando.setString(4, cliente.getEndereco());
-            comando.setString(5, cliente.getCnh());
-            comando.setString(6, cliente.getCartao());
-            comando.setString(7, cliente.getCpf());
+            comando.setString(2, cliente.getTelefone());
+            comando.setString(3, cliente.getEndereco());
+            comando.setDouble(4, cliente.getSaldo());
 
             comando.executeUpdate();
 

@@ -3,6 +3,10 @@ package informatica2b.locadora.controllers;
 import informatica2b.locadora.main.Carro;
 import informatica2b.locadora.main.ConfigBanco;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -16,11 +20,7 @@ public class CarroController extends BaseController {
     @FXML
     private TextField marcaTextField;
     @FXML
-    private TextField tipoTextField;
-    @FXML
     private TextField quilometragemTextField;
-    @FXML
-    private TextField anoTextField;
     @FXML
     private TextField placaTextField;
     @FXML
@@ -35,18 +35,14 @@ public class CarroController extends BaseController {
             if (marcaTextField.getText().trim().isEmpty()) {
                 throw new IllegalArgumentException("Marca não pode ser vazio");
             }
-            if (tipoTextField.getText().trim().isEmpty()) {
-                throw new IllegalArgumentException("Tipo não pode ser vazio");
-            }
             Integer.parseInt(quilometragemTextField.getText().trim());
-            Integer.parseInt(anoTextField.getText().trim());
             if (placaTextField.getText().trim().isEmpty()) {
                 throw new IllegalArgumentException("Placa não pode ser vazio");
             }
             Double.parseDouble(valorTextField.getText().trim());
-            Carro carro = new Carro(modeloTextField.getText(), marcaTextField.getText(), 
-                    tipoTextField.getText(), Integer.parseInt(quilometragemTextField.getText()), 
-                    Integer.parseInt(anoTextField.getText().trim()), placaTextField.getText(), 
+            Carro carro = new Carro(modeloTextField.getText(), marcaTextField.getText(),
+                    Integer.parseInt(quilometragemTextField.getText()),
+                    placaTextField.getText(),
                     Double.parseDouble(valorTextField.getText().trim()));
             cadastrarCarro(carro);
 
@@ -57,23 +53,16 @@ public class CarroController extends BaseController {
 
     public void cadastrarCarro(Carro carro) throws IOException {
 
-        String sqlScript = """
-            INSERT INTO carro
-            (placa, marca, modelo, ano, valor_diaria, tipo, quilometragem)
-            VALUES (?, ?, ?, ?,?,?,?)
-        """;
-
-        try (
-                Connection Conexao = ConfigBanco.getConnection(); PreparedStatement comando = Conexao.prepareStatement(sqlScript)) {
-
+        try{
+            Path scriptPath = Paths.get("sql", "cadastrarCarro.sql");
+            String sqlContent = Files.readString(scriptPath, StandardCharsets.UTF_8);
+            Connection Conexao = ConfigBanco.getConnection();
+            PreparedStatement comando = Conexao.prepareStatement(sqlContent);
             comando.setString(1, carro.getPlaca());
             comando.setString(2, carro.getMarca());
             comando.setString(3, carro.getModelo());
-            comando.setInt(4, carro.getAno());
-            comando.setDouble(5, carro.getValorDiaria());
-            comando.setString(6, carro.getTipo());
-            comando.setInt(7, carro.getQuilometragem());
-            
+            comando.setDouble(4, carro.getValorDiaria());
+            comando.setInt(5, carro.getQuilometragem());
 
             comando.executeUpdate();
 
@@ -86,8 +75,9 @@ public class CarroController extends BaseController {
 
         }
     }
+
     @FXML
-    public void voltar() throws IOException{
+    public void voltar() throws IOException {
         mudarJanela("PrincipalView");
     }
 

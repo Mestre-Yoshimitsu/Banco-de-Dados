@@ -20,16 +20,6 @@
                <font>
                   <Font size="12.0" />
                </font></TextField>
-            <Label text="Email:">
-               <font>
-                  <Font size="12.0" />
-               </font>
-            </Label>
-            <TextField fx:id="emailTextField">
-               <font>
-                  <Font size="12.0" />
-               </font>
-            </TextField>
             <Label text="Telefone:">
                <font>
                   <Font size="12.0" />
@@ -48,27 +38,11 @@
                <font>
                   <Font size="12.0" />
                </font></TextField>
-            <Label text="CNH:">
+            <Label text="Saldo:">
                <font>
                   <Font size="12.0" />
                </font></Label>
-            <TextField fx:id="cnhTextField">
-               <font>
-                  <Font size="12.0" />
-               </font></TextField>
-            <Label text="Cartao de crédito:">
-               <font>
-                  <Font size="12.0" />
-               </font></Label>
-            <TextField fx:id="cartaoTextField">
-               <font>
-                  <Font size="12.0" />
-               </font></TextField>
-            <Label text="CPF:">
-               <font>
-                  <Font size="12.0" />
-               </font></Label>
-            <TextField fx:id="cpfTextField">
+            <TextField fx:id="saldoTextField">
                <font>
                   <Font size="12.0" />
                </font></TextField>

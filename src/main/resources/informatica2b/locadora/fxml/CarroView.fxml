@@ -14,63 +14,45 @@
          <children>
             <Label text="Modelo:">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></Label>
             <TextField fx:id="modeloTextField">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></TextField>
-            <Label text="Tipo:">
-               <font>
-                  <Font size="12.0" />
-               </font>
-            </Label>
-            <TextField fx:id="tipoTextField">
-               <font>
-                  <Font size="12.0" />
-               </font>
-            </TextField>
             <Label text="Quilometragem:">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font>
             </Label>
             <TextField fx:id="quilometragemTextField">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font>
             </TextField>
             <Label text="Marca:">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></Label>
             <TextField fx:id="marcaTextField">
                <font>
-                  <Font size="12.0" />
-               </font></TextField>
-            <Label text="Ano:">
-               <font>
-                  <Font size="12.0" />
-               </font></Label>
-            <TextField fx:id="anoTextField">
-               <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></TextField>
             <Label text="Placa:">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></Label>
             <TextField fx:id="placaTextField">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></TextField>
             <Label text="Valor da diária:">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></Label>
             <TextField fx:id="valorTextField">
                <font>
-                  <Font size="12.0" />
+                  <Font size="14.0" />
                </font></TextField>
          </children>
       </VBox>

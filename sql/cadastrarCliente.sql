@@ -1,1 +1,1 @@
-INSERT INTO cliente(nome, email, telefone, endereco, cnh, cartao_credito, cpf) values (?,?,?,?,?,?,?)
+INSERT INTO cliente(nome, telefone, endereco, saldo) values (?,?,?,?)

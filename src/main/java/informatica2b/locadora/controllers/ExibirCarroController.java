@@ -30,7 +30,7 @@ public class ExibirCarroController extends BaseController {
         while (resultSet.next()) {
             sb.append(resultSet.getString("id_carro") + " | ");
             sb.append(resultSet.getString("modelo") + " | ");
-            sb.append(resultSet.getString("marca") + "\n");
+            sb.append(resultSet.getString("marca") + " | ");
             sb.append(resultSet.getString("valor_diaria") + "\n");
         }
 
