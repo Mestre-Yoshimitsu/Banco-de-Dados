@@ -21,9 +21,10 @@ public class AluguelController extends BaseController {
     @FXML
     private TextField quilometrosTextField;
     @FXML
-    private TextField idCarroTextField;
-    @FXML
     private TextField idClienteTextField;
+    @FXML
+    private TextField idCarroTextField;
+    
 
     @FXML
     private void criarAluguel() throws IOException {
@@ -34,7 +35,7 @@ public class AluguelController extends BaseController {
             Integer.parseInt(idClienteTextField.getText().trim());
 
             Aluguel aluguel = new Aluguel(Integer.parseInt(diasTextField.getText().trim()), Integer.parseInt(quilometrosTextField.getText().trim()),
-                    Integer.parseInt(idCarroTextField.getText().trim()), Integer.parseInt(idClienteTextField.getText().trim()));
+                    Integer.parseInt(idClienteTextField.getText().trim()), Integer.parseInt(idCarroTextField.getText().trim()));
             cadastrarAluguel(aluguel);
 
         } catch (IllegalArgumentException e) {

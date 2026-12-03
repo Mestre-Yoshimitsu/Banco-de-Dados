@@ -5,8 +5,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="informatica2b.locadora.controllers.ExibirClienteController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="informatica2b.locadora.controllers.ExibirClienteController">
    <children>
       <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0">
          <children>
@@ -17,6 +16,7 @@
                </font>
             </Label>
             <Button layoutX="273.0" layoutY="354.0" mnemonicParsing="false" onAction="#voltar" text="Voltar" />
+            <Label layoutX="95.0" layoutY="63.0" text="id_cliente | nome | telefone | endereco | saldo" />
          </children>
       </AnchorPane>
    </children>

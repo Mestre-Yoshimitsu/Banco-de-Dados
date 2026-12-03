@@ -1,1 +1,1 @@
-update carro set quilometragem = ? where id_carro = ?
+update carro set disponivel = false quilometragem = quilometragem + ? where id_carro = ?
